@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)file:///Users/shivi/Desktop/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Pitch – Cybersecurity &amp; Digital Ads</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@300;400;600;700;800&display=swap');
+
+  :root {
+    --navy: #0B1437;
+    --navy2: #0F1E50;
+    --teal: #00C9A7;
+    --teal2: #00A88A;
+    --accent: #4F8EF7;
+    --amber: #FFB547;
+    --white: #FFFFFF;
+    --off: #F4F6FB;
+    --muted: #8895B3;
+    --card: #162054;
+    --card2: #1A2860;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #060D28;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+  }
+
+  /* ─── DECK ─── */
+  #deck { width: 100vw; height: 100vh; position: relative; }
+
+  .slide {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    display: none; flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; }
+
+  /* ─── NAV ─── */
+  #nav {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 16px; z-index: 100;
+    background: rgba(11,20,55,0.85); backdrop-filter: blur(12px);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 40px; padding: 10px 20px;
+  }
+  #nav button {
+    background: none; border: none; color: rgba(255,255,255,0.5);
+    font-size: 18px; cursor: pointer; padding: 4px 10px; border-radius: 20px;
+    transition: all .15s; font-family: inherit;
+  }
+  #nav button:hover { color: #fff; background: rgba(255,255,255,0.1); }
+  #slide-counter { color: rgba(255,255,255,0.4); font-size: 13px; min-width: 48px; text-align: center; }
+
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: all .2s; }
+  .dot.active { background: var(--teal); transform: scale(1.3); }
+
+  /* ─── SHARED ELEMENTS ─── */
+  .tag {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+  }
+  .tag-teal { background: rgba(0,201,167,0.15); color: var(--teal); border: 0.5px solid rgba(0,201,167,0.3); }
+  .tag-amber { background: rgba(255,181,71,0.15); color: var(--amber); border: 0.5px solid rgba(255,181,71,0.3); }
+  .tag-blue { background: rgba(79,142,247,0.15); color: var(--accent); border: 0.5px solid rgba(79,142,247,0.3); }
+
+  h1 { font-family: 'Sora', sans-serif; }
+  h2 { font-family: 'Sora', sans-serif; }
+
+  /* ─── SLIDE 1: COVER ─── */
+  #s1 {
+    background: var(--navy);
+    justify-content: center; align-items: center;
+    position: relative;
+  }
+  .cover-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,201,167,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 80% at 10% 20%, rgba(79,142,247,0.06) 0%, transparent 60%);
+  }
+  .cover-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .cover-content {
+    position: relative; z-index: 2; text-align: center; max-width: 700px; padding: 40px;
+  }
+  .cover-eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 20px;
+  }
+  .cover-title {
+    font-family: 'Sora', sans-serif; font-size: 52px; font-weight: 800; line-height: 1.1;
+    color: var(--white); margin-bottom: 12px;
+  }
+  .cover-title span { color: var(--teal); }
+  .cover-sub {
+    font-size: 18px; font-weight: 300; color: rgba(255,255,255,0.55);
+    margin-bottom: 36px; line-height: 1.6;
+  }
+  .cover-pills { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .cover-pill {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.06); border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 30px; padding: 8px 18px; font-size: 13px; color: rgba(255,255,255,0.7);
+  }
+  .cover-pill span { font-size: 16px; }
+
+  /* ─── SLIDE 2: PROBLEM ─── */
+  #s2 { background: var(--navy); justify-content: center; padding: 60px; position: relative; }
+  .s2-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 50% 60% at 0% 100%, rgba(79,142,247,0.06) 0%, transparent 60%);
+  }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 16px;
+  }
+  .slide-title {
+    font-family: 'Sora', sans-serif; font-size: 38px; font-weight: 700;
+    color: var(--white); line-height: 1.15; margin-bottom: 10px;
+  }
+  .slide-title span { color: var(--teal); }
+  .slide-sub {
+    font-size: 15px; color: rgba(255,255,255,0.45); margin-bottom: 40px; font-weight: 300;
+  }
+  .prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .prob-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 24px;
+  }
+  .prob-card.highlight {
+    border-color: rgba(0,201,167,0.35);
+    background: linear-gradient(135deg, rgba(0,201,167,0.08), rgba(11,20,55,0.9));
+  }
+  .prob-num {
+    font-family: 'Sora', sans-serif; font-size: 36px; font-weight: 800;
+    color: var(--teal); margin-bottom: 6px;
+  }
+  .prob-label { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .prob-title { font-size: 16px; font-weight: 600; color: var(--white); line-height: 1.4; }
+
+  /* ─── SLIDE 3: OUR EDGE ─── */
+  #s3 { background: var(--navy); padding: 60px; justify-content: center; position: relative; }
+  .s3-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 100% 0%, rgba(0,201,167,0.06) 0%, transparent 60%);
+  }
+  .edge-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .edge-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 28px 24px;
+  }
+  .edge-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .icon-teal { background: rgba(0,201,167,0.15); }
+  .icon-blue { background: rgba(79,142,247,0.15); }
+  .icon-amber { background: rgba(255,181,71,0.15); }
+  .edge-card h3 { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+  .edge-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* ─── SLIDE 4: SERVICE 1 CYBER ─── */
+  #s4 { background: var(--navy); padding: 50px 60px; justify-content: center; position: relative; }
+  .s4-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 60% at 100% 100%, rgba(79,142,247,0.07) 0%, transparent 60%);
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; margin-top: 32px; }
+  .pkg-stack { display: flex; flex-direction: column; gap: 12px; }
+  .pkg {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .pkg.featured { border-color: rgba(0,201,167,0.4); background: rgba(0,201,167,0.06); }
+  .pkg-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+  .pkg-desc { font-size: 12px; color: var(--muted); }
+  .pkg-price { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 700; color: var(--teal); white-space: nowrap; margin-left: 16px; }
+  .pkg-price small { font-size: 11px; font-weight: 400; color: var(--muted); }
+
+  .process-steps { display: flex; flex-direction: column; gap: 14px; }
+  .step {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .step-dot {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(0,201,167,0.15); border: 1.5px solid rgba(0,201,167,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--teal); flex-shrink: 0;
+  }
+  .step-body h4 { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+  .step-body p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── SLIDE 5: SERVICE 2 ADS ─── */
+  #s5 { background: var(--navy); padding: 50px 60px; justify-content: center; position: relative; }
+  .s5-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 60% at 0% 0%, rgba(255,181,71,0.05) 0%, transparent 60%);
+  }
+
+  /* ─── SLIDE 6: AI TOOLS ─── */
+  #s6 { background: var(--navy); padding: 50px 60px; justify-content: center; position: relative; }
+  .s6-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 50% 70% at 100% 50%, rgba(0,201,167,0.05) 0%, transparent 60%);
+  }
+  .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 32px; }
+  .tool-cat { background: var(--card); border: 0.5px solid var(--border); border-radius: 14px; padding: 20px; }
+  .tool-cat-label {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 14px;
+  }
+  .tool-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tool-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .tool-item-name { font-size: 13px; font-weight: 500; color: var(--white); }
+  .tool-item-note { font-size: 11px; color: var(--muted); margin-top: 1px; }
+  .free-badge {
+    font-size: 10px; font-weight: 600; color: #00C9A7;
+    background: rgba(0,201,167,0.1); border: 0.5px solid rgba(0,201,167,0.25);
+    border-radius: 10px; padding: 2px 7px; margin-left: auto; flex-shrink: 0;
+  }
+
+  /* ─── SLIDE 7: ROADMAP ─── */
+  #s7 { background: var(--navy); padding: 50px 60px; justify-content: center; position: relative; }
+  .s7-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 40% at 50% 100%, rgba(79,142,247,0.06) 0%, transparent 60%);
+  }
+  .roadmap-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 32px; }
+  .phase-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 24px; position: relative; overflow: hidden;
+  }
+  .phase-num {
+    position: absolute; top: -10px; right: 16px;
+    font-family: 'Sora', sans-serif; font-size: 72px; font-weight: 800;
+    color: rgba(255,255,255,0.03);
+  }
+  .phase-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--amber); background: rgba(255,181,71,0.1); border: 0.5px solid rgba(255,181,71,0.2);
+    border-radius: 20px; padding: 3px 10px; display: inline-block; margin-bottom: 12px;
+  }
+  .phase-card h3 { font-size: 16px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+  .phase-item {
+    display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px;
+  }
+  .phase-item::before {
+    content: "→"; color: var(--teal); font-size: 12px; flex-shrink: 0; margin-top: 1px;
+  }
+  .phase-item span { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── SLIDE 8: REVENUE ─── */
+  #s8 { background: var(--navy); padding: 50px 60px; justify-content: center; position: relative; }
+  .s8-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,201,167,0.05) 0%, transparent 70%);
+  }
+  .metrics-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+  .metric-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 16px; padding: 24px 20px; text-align: center;
+  }
+  .metric-card.big { border-color: rgba(0,201,167,0.35); background: rgba(0,201,167,0.06); }
+  .metric-val {
+    font-family: 'Sora', sans-serif; font-size: 34px; font-weight: 800;
+    color: var(--teal); line-height: 1;
+  }
+  .metric-card.big .metric-val { font-size: 40px; }
+  .metric-unit { font-size: 12px; color: var(--muted); margin-top: 6px; margin-bottom: 4px; }
+  .metric-label { font-size: 13px; font-weight: 500; color: var(--white); }
+
+  .bottom-bar {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+  }
+  .bar-card {
+    background: var(--card); border: 0.5px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .bar-icon {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: rgba(255,255,255,0.06); display: flex; align-items: center;
+    justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .bar-card h4 { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 3px; }
+  .bar-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* ─── SLIDE 9: CTA ─── */
+  #s9 {
+    background: var(--navy);
+    justify-content: center; align-items: center; text-align: center;
+    position: relative;
+  }
+  .s9-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,201,167,0.1) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(79,142,247,0.06) 0%, transparent 50%);
+  }
+  .s9-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+  .cta-content { position: relative; z-index: 2; max-width: 640px; padding: 40px; }
+  .cta-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; }
+  .cta-title {
+    font-family: 'Sora', sans-serif; font-size: 48px; font-weight: 800;
+    color: var(--white); line-height: 1.1; margin-bottom: 16px;
+  }
+  .cta-title span { color: var(--teal); }
+  .cta-sub { font-size: 16px; color: rgba(255,255,255,0.45); margin-bottom: 40px; font-weight: 300; line-height: 1.6; }
+  .cta-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-stat {
+    background: rgba(255,255,255,0.05); border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 16px 24px; text-align: center;
+  }
+  .cta-stat-val {
+    font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 700; color: var(--teal);
+  }
+  .cta-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide active" id="s1">
+    <div class="cover-bg"></div>
+    <div class="cover-grid"></div>
+    <div class="cover-content">
+      <div class="cover-eyebrow">Business Proposal · 2026</div>
+      <h1 class="cover-title">Sytem over Services<span></span><br></h1>
+      <p class="cover-sub">A focused service business at the intersection of design + security — built lean, powered by AI, priced for India's growing SMB market.</p>
+      <div class="cover-pills">
+        <div class="cover-pill"><span>🔒</span> Cybersecurity Checks</div>
+        <div class="cover-pill"><span>📊</span> Digital Ads Optimisation</div>
+        <div class="cover-pill"><span>🤖</span> AI-Powered Delivery</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE MARKET GAP -->
+  <div class="slide" id="s2">
+    <div class="s2-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div class="section-label">The opportunity</div>
+      <h2 class="slide-title">Real problems. <span>Validated demand.</span></h2>
+      <p class="slide-sub">From Razorpay's "All Problems" — ranked by Itch Score (pain intensity × market size)</p>
+      <div class="prob-grid">
+        <div class="prob-card highlight">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span class="tag tag-teal">We're building this</span>
+          </div>
+          <div class="prob-num">68</div>
+          <div class="prob-label">Itch Score · SaaS</div>
+          <div class="prob-title">"How can affordable cybersecurity checks be made accessible to small businesses?"</div>
+        </div>
+        <div class="prob-card highlight">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <span class="tag tag-amber">High priority</span>
+          </div>
+          <div class="prob-num">85</div>
+          <div class="prob-label">Itch Score · SaaS</div>
+          <div class="prob-title">"How can small brands optimise digital ads within limited budgets?"</div>
+        </div>
+        <div class="prob-card">
+          <div class="prob-label" style="margin-bottom:6px">Why these two?</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--teal);flex-shrink:0">→</span>Both scored in the top 10 pain points across all industries</li>
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--teal);flex-shrink:0">→</span>Underserved by premium agencies — too expensive for SMBs</li>
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--teal);flex-shrink:0">→</span>Perfectly split across your skill sets</li>
+          </ul>
+        </div>
+        <div class="prob-card">
+          <div class="prob-label" style="margin-bottom:6px">Our target client</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--amber);flex-shrink:0">→</span>5–50 person businesses globally</li>
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--amber);flex-shrink:0">→</span>D2C brands, clinics, CA firms, small e-commerce</li>
+            <li style="display:flex;gap:10px;align-items:flex-start;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5"><span style="color:var(--amber);flex-shrink:0">→</span>Can't afford enterprise agencies, need real results</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: OUR EDGE -->
+  <div class="slide" id="s3">
+    <div class="s3-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div class="section-label">Why us</div>
+      <h2 class="slide-title">Our unfair <span>advantage</span></h2>
+      <p class="slide-sub">The combination no one else offers in this market</p>
+      <div class="edge-grid">
+        <div class="edge-card">
+          <div class="edge-icon icon-blue">🎨</div>
+          <h3>Design Expertise</h3>
+          <p>Most cyber consultants deliver ugly PDFs. Most ad agencies don't care about creative quality. Beautiful, branded deliverables win client trust instantly.</p>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon icon-teal">🔐</div>
+          <h3>IT Security Depth</h3>
+          <p>Real technical knowledge, not surface-level checklists. Clients get genuine vulnerability assessments — not just a scan report copy-pasted from free tools.</p>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon icon-amber">🤖</div>
+          <h3>AI-Powered Speed</h3>
+          <p>Free AI tools cut delivery time by 60%. Reports that take agencies 3 days take us 1 day. Lower cost, faster turnaround, better margins.</p>
+        </div>
+        <div class="edge-card" style="background:linear-gradient(135deg,rgba(0,201,167,0.08),var(--card));border-color:rgba(0,201,167,0.3)">
+          <div class="edge-icon" style="background:rgba(0,201,167,0.15)">🤝</div>
+          <h3>The Combined Pitch</h3>
+          <p>The real killer: no one offers cyber + ads together. One vendor, one relationship, full digital protection + growth. This is our ultimate differentiator.</p>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon icon-blue">💰</div>
+          <h3>SMB Pricing</h3>
+          <p>Enterprise knowledge at startup prices. We exist in a gap between "too expensive agency" and "unreliable freelancer." That gap is huge.</p>
+        </div>
+        <div class="edge-card">
+          <div class="edge-icon icon-amber">📍</div>
+          <h3>Local Trust</h3>
+          <p>SMB community runs on relationships. Local, reachable, accountable — in a market dominated by remote agencies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: CYBER SERVICE -->
+  <div class="slide" id="s4">
+    <div class="s4-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <div class="section-label" style="margin:0">Service 01</div>
+        <span class="tag tag-blue">IT Security lead</span>
+      </div>
+      <h2 class="slide-title">Cybersecurity <span>Checks</span></h2>
+      <div class="two-col">
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Packages</div>
+          <div class="pkg-stack">
+            <div class="pkg">
+              <div><div class="pkg-name">Security Snapshot</div><div class="pkg-desc">Scan + 1-page visual report</div></div>
+              <div class="pkg-price">₹4,999 <small>/one-time</small></div>
+            </div>
+            <div class="pkg featured">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+                  <div class="pkg-name">Security Audit</div>
+                  <span style="font-size:10px;background:rgba(0,201,167,0.2);color:var(--teal);padding:2px 7px;border-radius:10px;font-weight:600">Popular</span>
+                </div>
+                <div class="pkg-desc">Full audit + designed report + call</div>
+              </div>
+              <div class="pkg-price">₹12,999 <small>/one-time</small></div>
+            </div>
+            <div class="pkg">
+              <div><div class="pkg-name">Quarterly Shield</div><div class="pkg-desc">Recurring retainer + training</div></div>
+              <div class="pkg-price">₹7,999 <small>/quarter</small></div>
+            </div>
+          </div>
+          <div style="margin-top:20px;background:rgba(0,201,167,0.06);border:0.5px solid rgba(0,201,167,0.2);border-radius:12px;padding:16px">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Free tools you'll use</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <span style="font-size:11px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;color:rgba(255,255,255,0.6)">Shodan</span>
+              <span style="font-size:11px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;color:rgba(255,255,255,0.6)">MXToolbox</span>
+              <span style="font-size:11px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;color:rgba(255,255,255,0.6)">SSL Labs</span>
+              <span style="font-size:11px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;color:rgba(255,255,255,0.6)">HIBP</span>
+              <span style="font-size:11px;background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.1);border-radius:20px;padding:3px 10px;color:rgba(255,255,255,0.6)">SecurityHeaders</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">5-step delivery</div>
+          <div class="process-steps">
+            <div class="step"><div class="step-dot">1</div><div class="step-body"><h4>Client intake (Tally.so form)</h4><p>Domain, cloud tools, employee count. 10 min for client.</p></div></div>
+            <div class="step"><div class="step-dot">2</div><div class="step-body"><h4>Automated scanning</h4><p>Run all free tools. Document findings with severity levels.</p></div></div>
+            <div class="step"><div class="step-dot">3</div><div class="step-body"><h4>AI-assisted analysis</h4><p>Paste results into Claude → plain-language business risk report.</p></div></div>
+            <div class="step"><div class="step-dot">4</div><div class="step-body"><h4>Designed report (your edge)</h4><p>Canva/Figma branded PDF. Reusable template, fill per client.</p></div></div>
+            <div class="step"><div class="step-dot">5</div><div class="step-body"><h4>Delivery call + upsell</h4><p>Walk through risks visually. Natural Quarterly Shield upsell.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: ADS SERVICE -->
+  <div class="slide" id="s5">
+    <div class="s5-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+        <div class="section-label" style="margin:0">Service 02</div>
+        <span class="tag tag-amber">Both co-deliver</span>
+      </div>
+      <h2 class="slide-title">Digital Ads <span>Optimisation</span></h2>
+      <div class="two-col">
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">Packages</div>
+          <div class="pkg-stack">
+            <div class="pkg">
+              <div><div class="pkg-name">Ad Audit</div><div class="pkg-desc">Review + quick wins visual report</div></div>
+              <div class="pkg-price">₹3,999 <small>/one-time</small></div>
+            </div>
+            <div class="pkg featured">
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+                  <div class="pkg-name">Ads Setup + Strategy</div>
+                  <span style="font-size:10px;background:rgba(255,181,71,0.2);color:var(--amber);padding:2px 7px;border-radius:10px;font-weight:600">Best value</span>
+                </div>
+                <div class="pkg-desc">Full setup + 3 creatives + dashboard</div>
+              </div>
+              <div class="pkg-price">₹15,999 <small>/project</small></div>
+            </div>
+            <div class="pkg">
+              <div><div class="pkg-name">Monthly Managed Ads</div><div class="pkg-desc">Full management up to ₹50K spend</div></div>
+              <div class="pkg-price">₹9,999 <small>/month</small></div>
+            </div>
+          </div>
+          <div style="margin-top:20px;background:rgba(255,181,71,0.05);border:0.5px solid rgba(255,181,71,0.2);border-radius:12px;padding:16px">
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Your AI creative workflow</div>
+            <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6">Claude generates 10 copy variations → your design eye picks + polishes → Canva Magic Design for visuals → Looker Studio for client dashboards. Entire workflow is free.</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px">5-step delivery</div>
+          <div class="process-steps">
+            <div class="step"><div class="step-dot" style="border-color:rgba(255,181,71,0.4);color:var(--amber);background:rgba(255,181,71,0.1)">1</div><div class="step-body"><h4>Discovery intake + AI audience research</h4><p>Tally form → feed to Claude for target audience + ad angles.</p></div></div>
+            <div class="step"><div class="step-dot" style="border-color:rgba(255,181,71,0.4);color:var(--amber);background:rgba(255,181,71,0.1)">2</div><div class="step-body"><h4>AI copy + your design = creatives</h4><p>10 copy variants from AI, design polish from you. Quality gap vs competitors.</p></div></div>
+            <div class="step"><div class="step-dot" style="border-color:rgba(255,181,71,0.4);color:var(--amber);background:rgba(255,181,71,0.1)">3</div><div class="step-body"><h4>Professional campaign structure</h4><p>3 campaigns × 3 ad sets × 3 creatives. What agencies charge ₹50K+ for.</p></div></div>
+            <div class="step"><div class="step-dot" style="border-color:rgba(255,181,71,0.4);color:var(--amber);background:rgba(255,181,71,0.1)">4</div><div class="step-body"><h4>Looker Studio live dashboard</h4><p>GA4 + Meta + Google Ads. Built once, cloned per client. Clients love this.</p></div></div>
+            <div class="step"><div class="step-dot" style="border-color:rgba(255,181,71,0.4);color:var(--amber);background:rgba(255,181,71,0.1)">5</div><div class="step-body"><h4>Weekly AI optimisation</h4><p>Monday: paste data into Claude. Tuesday: send Loom walkthrough to client. 30 min/week per client.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: AI TOOLS -->
+  <div class="slide" id="s6">
+    <div class="s6-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div class="section-label">Our toolkit</div>
+      <h2 class="slide-title">100% free tools. <span>Zero compromise.</span></h2>
+      <p class="slide-sub">Every tool below has a functional free tier. No subscriptions needed to start.</p>
+      <div class="tools-grid">
+        <div class="tool-cat">
+          <div class="tool-cat-label">AI &amp; Research</div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Claude / ChatGPT</div><div class="tool-item-note">Reports, copy, analysis</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Perplexity AI</div><div class="tool-item-note">Market research</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Google Gemini</div><div class="tool-item-note">Document summaries</div></div><span class="free-badge">Free</span></div>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-label">Cyber Scanning</div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Shodan</div><div class="tool-item-note">Exposed services</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">MXToolbox</div><div class="tool-item-note">Email security</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">SSL Labs</div><div class="tool-item-note">Certificate grading</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Have I Been Pwned</div><div class="tool-item-note">Breach detection</div></div><span class="free-badge">Free</span></div>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-label">Design &amp; Reports</div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Canva</div><div class="tool-item-note">Reports + creatives</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Figma</div><div class="tool-item-note">UI design + mockups</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Adobe Firefly</div><div class="tool-item-note">AI ad image gen</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Looker Studio</div><div class="tool-item-note">Live dashboards</div></div><span class="free-badge">Free</span></div>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-label">Client &amp; Ops</div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Tally.so</div><div class="tool-item-note">Intake forms</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Notion</div><div class="tool-item-note">SOPs + projects</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Loom</div><div class="tool-item-note">Report walkthroughs</div></div><span class="free-badge">Free</span></div>
+          <div class="tool-item"><div class="tool-dot"></div><div><div class="tool-item-name">Calendly + Wave</div><div class="tool-item-note">Booking + invoicing</div></div><span class="free-badge">Free</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: ROADMAP -->
+  <div class="slide" id="s7">
+    <div class="s7-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div class="section-label">Launch plan</div>
+      <h2 class="slide-title">90-day <span>roadmap</span></h2>
+      <p class="slide-sub">Start before you feel ready. First client within 3 weeks.</p>
+      <div class="roadmap-row">
+        <div class="phase-card">
+          <div class="phase-num">1</div>
+          <div class="phase-tag">Month 1 · Foundation</div>
+          <h3>Set up &amp; get pilots</h3>
+          <div class="phase-item"><span>Register business (₹0 at GST portal)</span></div>
+          <div class="phase-item"><span>Buy domain + professional email (₹800)</span></div>
+          <div class="phase-item"><span>Build report templates in Canva/Figma</span></div>
+          <div class="phase-item"><span>Set up all free scanning + ad tools</span></div>
+          <div class="phase-item"><span>Get 2 pilot clients from your network at 50% off → get testimonials</span></div>
+          <div class="phase-item"><span>Post 2×/week on LinkedIn</span></div>
+        </div>
+        <div class="phase-card" style="border-color:rgba(0,201,167,0.25)">
+          <div class="phase-num">2</div>
+          <div class="phase-tag">Month 2 · First revenue</div>
+          <h3>Target local SMBs</h3>
+          <div class="phase-item"><span>DM 30 businesses: D2C brands, clinics, CA firms, e-commerce</span></div>
+          <div class="phase-item"><span>Entry offer: Security Snapshot or Ad Audit</span></div>
+          <div class="phase-item"><span>Goal: 4–6 paid projects</span></div>
+          <div class="phase-item"><span>Upsell during every delivery call</span></div>
+          <div class="phase-item"><span>Post case study (anonymised) on LinkedIn</span></div>
+          <div class="phase-item"><span>Launch one-page website on Carrd.co (free)</span></div>
+        </div>
+        <div class="phase-card">
+          <div class="phase-num">3</div>
+          <div class="phase-tag">Month 3 · Systematise</div>
+          <h3>Build the engine</h3>
+          <div class="phase-item"><span>Write SOPs for each service in Notion</span></div>
+          <div class="phase-item"><span>Launch referral program (₹500–1K credit)</span></div>
+          <div class="phase-item"><span>Target: 4+ recurring retainer clients</span></div>
+          <div class="phase-item"><span>Create the combined pitch deck (cyber + ads)</span></div>
+          <div class="phase-item"><span>Begin targeting businesses that need both services</span></div>
+          <div class="phase-item"><span>Consider first freelance hire if overwhelmed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: REVENUE MODEL -->
+  <div class="slide" id="s8">
+    <div class="s8-bg"></div>
+    <div style="position:relative;z-index:2;width:100%">
+      <div class="section-label">The numbers</div>
+      <h2 class="slide-title">Revenue model &amp; <span>projections</span></h2>
+      <p class="slide-sub">Conservative targets based on 2–4 clients per month. Scales with retainers.</p>
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-val">₹5K</div>
+          <div class="metric-unit">startup cost</div>
+          <div class="metric-label">Minimum to start</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">₹40K</div>
+          <div class="metric-unit">Month 1–3 cyber target</div>
+          <div class="metric-label">3 audits + 1 retainer</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">₹50K</div>
+          <div class="metric-unit">Month 1–3 ads target</div>
+          <div class="metric-label">2 setups + 2 retainers</div>
+        </div>
+        <div class="metric-card big">
+          <div class="metric-val">₹90K+</div>
+          <div class="metric-unit">combined monthly (Month 3)</div>
+          <div class="metric-label">Both services running</div>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <div class="bar-card">
+          <div class="bar-icon">⏱️</div>
+          <div>
+            <h4>Time per cyber audit: 8–10 hrs</h4>
+            <p>Scan (2 hrs) + AI analysis (1 hr) + report design (3 hrs) + delivery call (1 hr). ₹12,999 ÷ 10 hrs = ₹1,299/hr effective rate.</p>
+          </div>
+        </div>
+        <div class="bar-card">
+          <div class="bar-icon">📈</div>
+          <div>
+            <h4>Time per ads setup: 12–15 hrs</h4>
+            <p>Discovery + AI copy + creative design + campaign setup + dashboard. ₹15,999 ÷ 15 hrs = ₹1,066/hr. Retainers take only 4–6 hrs/month.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: CTA -->
+  <div class="slide" id="s9">
+    <div class="s9-bg"></div>
+    <div class="s9-grid"></div>
+    <div class="cta-content">
+      <div class="cta-eyebrow">Next step</div>
+      <h2 class="cta-title">Let's build <span>this together.</span></h2>
+      <p class="cta-sub">The market need is real. The tools are free. The skills are ours. The only thing left is to start.</p>
+      <div class="cta-row">
+        <div class="cta-stat">
+          <div class="cta-stat-val">Week 1</div>
+          <div class="cta-stat-label">Register + build templates</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">Week 2–3</div>
+          <div class="cta-stat-label">2 pilot clients from network</div>
+        </div>
+        <div class="cta-stat">
+          <div class="cta-stat-val">Month 2</div>
+          <div class="cta-stat-label">First ₹40K revenue</div>
+        </div>
+        <div class="cta-stat" style="border-color:rgba(0,201,167,0.3);background:rgba(0,201,167,0.06)">
+          <div class="cta-stat-val">Month 3+</div>
+          <div class="cta-stat-label">₹90K/month target</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<div id="nav">
+  <button onclick="prev()">←</button>
+  <div class="dots" id="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+  <button onclick="next()">→</button>
+  <span id="slide-counter">1 / 9</span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  const dotsEl = document.getElementById('dots');
+  const counter = document.getElementById('slide-counter');
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsEl.children[current].classList.remove('active');
+    current = (n + total) % total;
+    slides[current].classList.add('active');
+    dotsEl.children[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + total;
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+</script>
+
+
+</body></html>
